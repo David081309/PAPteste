@@ -1,0 +1,36 @@
+<?php
+require_once "../db.php";
+if (!is_admin()) {
+    header("Location: ../login.php");
+    exit();
+}
+$totais = [
+    'contactos' => $pdo->query("SELECT COUNT(*) FROM contactos")->fetchColumn(),
+    'orcamentos' => $pdo->query("SELECT COUNT(*) FROM pedidos_orcamento")->fetchColumn(),
+    'marcacoes' => $pdo->query("SELECT COUNT(*) FROM marcacoes")->fetchColumn(),
+    'avaliacoes' => $pdo->query("SELECT COUNT(*) FROM avaliacoes")->fetchColumn()
+];
+?>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin</title>
+    <link rel="stylesheet" href="../assets/CSS.css">
+</head>
+<body>
+<header class="site-topbar"><div class="site-wrap topbar-inner"><a href="../index.php" class="brand-logo">ElectroLuz Admin</a><nav class="main-nav"><a href="../index.php">Site</a><a href="contactos.php">Contactos</a><a href="orcamentos.php">Orçamentos</a><a href="marcacoes.php">Marcações</a><a href="avaliacoes.php">Avaliações</a><a href="../logout.php">Logout</a></nav></div></header>
+<main class="site-wrap">
+<section class="section-card">
+    <h1 class="section-title">Painel de administração</h1>
+    <div class="admin-grid">
+        <div class="admin-card"><h3>Contactos</h3><p><?= e($totais['contactos']) ?></p></div>
+        <div class="admin-card"><h3>Orçamentos</h3><p><?= e($totais['orcamentos']) ?></p></div>
+        <div class="admin-card"><h3>Marcações</h3><p><?= e($totais['marcacoes']) ?></p></div>
+        <div class="admin-card"><h3>Avaliações</h3><p><?= e($totais['avaliacoes']) ?></p></div>
+    </div>
+</section>
+</main>
+</body>
+</html>
